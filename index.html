@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoTrack - Real-Time Cryptocurrency Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="crypto-spinner">₿</div>
+            <h2 class="loader-text">Loading Market Data...</h2>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">₿</span>
+                <span class="logo-text">CryptoTrack</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link active" data-page="market">Market</a></li>
+                <li><a href="#" class="nav-link" data-page="portfolio">Portfolio</a></li>
+                <li><a href="#" class="nav-link" data-page="watchlist">Watchlist</a></li>
+                <li><a href="#" class="nav-link" data-page="converter">Converter</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="market-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Live</span>
+                </div>
+                <button class="theme-btn" id="themeBtn">🌙</button>
+                <button class="mobile-menu" id="mobileMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+
+        <section id="market" class="page active">
+            <div class="market-header">
+                <div class="market-stats">
+                    <div class="stat-card">
+                        <div class="stat-label">Market Cap</div>
+                        <div class="stat-value" id="totalMarketCap">$0</div>
+                        <div class="stat-change positive" id="marketCapChange">+0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">24h Volume</div>
+                        <div class="stat-value" id="total24hVolume">$0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">BTC Dominance</div>
+                        <div class="stat-value" id="btcDominance">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Active Cryptos</div>
+                        <div class="stat-value" id="activeCryptos">0</div>
+                    </div>
+                </div>
+
+                <div class="market-controls">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search cryptocurrencies...">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="gainers">Top Gainers</button>
+                        <button class="filter-btn" data-filter="losers">Top Losers</button>
+                        <button class="filter-btn" data-filter="volume">High Volume</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="crypto-table-container">
+                <table class="crypto-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>1h %</th>
+                            <th>24h %</th>
+                            <th>7d %</th>
+                            <th>Market Cap</th>
+                            <th>Volume (24h)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cryptoTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn" id="prevPage">← Previous</button>
+                <span class="page-info" id="pageInfo">Page 1</span>
+                <button class="page-btn" id="nextPage">Next →</button>
+            </div>
+        </section>
+
+        <section id="portfolio" class="page">
+            <div class="portfolio-header">
+                <h1 class="page-title">My Portfolio</h1>
+                <button class="add-btn" id="addHoldingBtn">+ Add Holding</button>
+            </div>
+
+            <div class="portfolio-summary">
+                <div class="summary-card total">
+                    <div class="summary-label">Total Value</div>
+                    <div class="summary-value" id="portfolioTotal">$0.00</div>
+                    <div class="summary-change" id="portfolioChange">+$0.00 (0%)</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Best Performer</div>
+                    <div class="summary-value" id="bestPerformer">-</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Worst Performer</div>
+                    <div class="summary-value" id="worstPerformer">-</div>
+                </div>
+            </div>
+
+            <div class="holdings-grid" id="holdingsGrid"></div>
+        </section>
+
+        <section id="watchlist" class="page">
+            <div class="watchlist-header">
+                <h1 class="page-title">Watchlist</h1>
+                <div class="watchlist-count" id="watchlistCount">0 coins</div>
+            </div>
+            <div class="watchlist-grid" id="watchlistGrid"></div>
+        </section>
+
+        <section id="converter" class="page">
+            <div class="converter-container">
+                <h1 class="page-title">Crypto Converter</h1>
+                
+                <div class="converter-box">
+                    <div class="convert-input-group">
+                        <label class="convert-label">From</label>
+                        <div class="convert-input-wrapper">
+                            <input type="number" class="convert-input" id="fromAmount" value="1" min="0" step="0.01">
+                            <select class="convert-select" id="fromCurrency">
+                                <option value="bitcoin">Bitcoin (BTC)</option>
+                                <option value="ethereum">Ethereum (ETH)</option>
+                                <option value="tether">Tether (USDT)</option>
+                                <option value="binancecoin">Binance Coin (BNB)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="swap-btn" id="swapBtn">⇅</button>
+
+                    <div class="convert-input-group">
+                        <label class="convert-label">To</label>
+                        <div class="convert-input-wrapper">
+                            <input type="number" class="convert-input" id="toAmount" value="0" readonly>
+                            <select class="convert-select" id="toCurrency">
+                                <option value="tether">Tether (USDT)</option>
+                                <option value="bitcoin">Bitcoin (BTC)</option>
+                                <option value="ethereum">Ethereum (ETH)</option>
+                                <option value="binancecoin">Binance Coin (BNB)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="conversion-rate" id="conversionRate"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="modal" id="addHoldingModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add Holding</h2>
+                <button class="modal-close" id="closeModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Cryptocurrency</label>
+                    <select class="form-input" id="holdingCrypto">
+                        <option value="bitcoin">Bitcoin (BTC)</option>
+                        <option value="ethereum">Ethereum (ETH)</option>
+                        <option value="tether">Tether (USDT)</option>
+                        <option value="binancecoin">Binance Coin (BNB)</option>
+                        <option value="cardano">Cardano (ADA)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Amount</label>
+                    <input type="number" class="form-input" id="holdingAmount" placeholder="0.00" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Purchase Price (USD)</label>
+                    <input type="number" class="form-input" id="holdingPrice" placeholder="0.00" min="0" step="0.01">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" id="cancelBtn">Cancel</button>
+                <button class="modal-btn confirm" id="confirmBtn">Add Holding</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
